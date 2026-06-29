@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 720" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .wall   { fill:#d9dde2; stroke:#333; stroke-width:3; }
+    .cav    { fill:#fbfbfb; stroke:#888; stroke-width:1; }
+    .mod    { fill:#cfe3f7; stroke:#2f6fb0; stroke-width:1.5; }
+    .plate  { fill:#ffe2b0; stroke:#c8893a; stroke-width:1.5; }
+    .lid    { fill:#e6e0ef; stroke:#6b5b95; stroke-width:2; }
+    .dim    { stroke:#b00; stroke-width:1; }
+    .dimtxt { fill:#b00; font-size:13px; }
+    .lbl    { fill:#222; font-size:13px; }
+    .ttl    { fill:#111; font-size:17px; font-weight:bold; }
+    .note   { fill:#666; font-size:11px; }
+    .term   { fill:#2f6fb0; }
+  </style>
+
+  <text x="20" y="28" class="ttl">EV Formula — Battery Box (4-on-4 stacked, 1×4 per layer)</text>
+  <text x="20" y="46" class="note">Targets pending caliper verify of module + terminal heights. Wall = 0.125" min mild steel. Not to scale for fab — see build-spec.md.</text>
+
+  <!-- ===================== LONG-SIDE ELEVATION ===================== -->
+  <text x="20" y="86" class="ttl" font-size="15">Long-side elevation (40.3" L × ~18.7" H)</text>
+
+  <!-- outer wall -->
+  <rect x="60" y="110" width="720" height="340" class="wall"/>
+  <!-- cavity -->
+  <rect x="66" y="116" width="708" height="328" class="cav"/>
+
+  <!-- lid band -->
+  <rect x="60" y="100" width="720" height="14" class="lid"/>
+  <text x="788" y="111" class="lbl">bolted gasketed lid</text>
+
+  <!-- cold plate floor -->
+  <rect x="70" y="412" width="700" height="22" class="plate"/>
+  <text x="420" y="428" class="lbl" text-anchor="middle">aluminum cold-plate floor (sealed loop)</text>
+
+  <!-- top layer modules (4) -->
+  <!-- module slot width ~170 -->
+  <g>
+    <rect x="78"  y="148" width="160" height="120" class="mod"/>
+    <rect x="252" y="148" width="160" height="120" class="mod"/>
+    <rect x="426" y="148" width="160" height="120" class="mod"/>
+    <rect x="600" y="148" width="160" height="120" class="mod"/>
+    <!-- terminals on top -->
+    <circle cx="100" cy="148" r="4" class="term"/><circle cx="216" cy="148" r="4" class="term"/>
+    <circle cx="274" cy="148" r="4" class="term"/><circle cx="390" cy="148" r="4" class="term"/>
+    <circle cx="448" cy="148" r="4" class="term"/><circle cx="564" cy="148" r="4" class="term"/>
+    <circle cx="622" cy="148" r="4" class="term"/><circle cx="738" cy="148" r="4" class="term"/>
+  </g>
+
+  <!-- inter-layer brace -->
+  <rect x="70" y="280" width="700" height="14" fill="#cccccc" stroke="#777" stroke-width="1"/>
+  <text x="420" y="291" class="note" text-anchor="middle">inter-layer hard brace + busbar clearance (~1") — VERIFY terminal height</text>
+
+  <!-- bottom layer modules (4) -->
+  <g>
+    <rect x="78"  y="290" width="160" height="120" class="mod"/>
+    <rect x="252" y="290" width="160" height="120" class="mod"/>
+    <rect x="426" y="290" width="160" height="120" class="mod"/>
+    <rect x="600" y="290" width="160" height="120" class="mod"/>
+    <circle cx="100" cy="290" r="4" class="term"/><circle cx="216" cy="290" r="4" class="term"/>
+    <circle cx="274" cy="290" r="4" class="term"/><circle cx="390" cy="290" r="4" class="term"/>
+    <circle cx="448" cy="290" r="4" class="term"/><circle cx="564" cy="290" r="4" class="term"/>
+    <circle cx="622" cy="290" r="4" class="term"/><circle cx="738" cy="290" r="4" class="term"/>
+  </g>
+
+  <text x="158" y="214" class="lbl" text-anchor="middle">TOP layer — 4 modules</text>
+  <text x="158" y="356" class="lbl" text-anchor="middle">BOTTOM layer — 4 modules</text>
+
+  <!-- height dim -->
+  <line x1="40" y1="110" x2="40" y2="450" class="dim"/>
+  <line x1="35" y1="110" x2="45" y2="110" class="dim"/>
+  <line x1="35" y1="450" x2="45" y2="450" class="dim"/>
+  <text x="30" y="285" class="dimtxt" transform="rotate(-90 30 285)" text-anchor="middle">~18.0–19.0" H (internal)</text>
+
+  <!-- length dim -->
+  <line x1="60" y1="470" x2="780" y2="470" class="dim"/>
+  <line x1="60" y1="465" x2="60" y2="475" class="dim"/>
+  <line x1="780" y1="465" x2="780" y2="475" class="dim"/>
+  <text x="420" y="488" class="dimtxt" text-anchor="middle">40.0" internal  (4 × 9.6" modules = 38.4" + end clearance)</text>
+
+  <!-- mounting feet -->
+  <rect x="120" y="450" width="40" height="14" class="wall"/>
+  <rect x="680" y="450" width="40" height="14" class="wall"/>
+  <text x="60" y="510" class="note">▸ Crash/rollover-rated mounting feet welded to shell, bolted to chassis (§2.3.B). Box mounts as low as packaging allows.</text>
+
+  <!-- ===================== PLAN VIEW ===================== -->
+  <text x="20" y="556" class="ttl" font-size="15">Plan view — one layer (40.3" L × 9.3" W)</text>
+
+  <rect x="60" y="572" width="720" height="110" class="wall"/>
+  <rect x="66" y="578" width="708" height="98" class="cav"/>
+
+  <g>
+    <rect x="78"  y="592" width="160" height="70" class="mod"/>
+    <rect x="252" y="592" width="160" height="70" class="mod"/>
+    <rect x="426" y="592" width="160" height="70" class="mod"/>
+    <rect x="600" y="592" width="160" height="70" class="mod"/>
+  </g>
+  <text x="158" y="632" class="lbl" text-anchor="middle">9.6" × 6.85"</text>
+  <text x="332" y="632" class="lbl" text-anchor="middle">module</text>
+
+  <!-- width dim -->
+  <line x1="40" y1="572" x2="40" y2="682" class="dim"/>
+  <line x1="35" y1="572" x2="45" y2="572" class="dim"/>
+  <line x1="35" y1="682" x2="45" y2="682" class="dim"/>
+  <text x="30" y="627" class="dimtxt" transform="rotate(-90 30 627)" text-anchor="middle">9.0" int.</text>
+
+  <text x="788" y="600" class="note">Nomex/Kapton liner</text>
+  <text x="788" y="616" class="note">on ALL inner walls</text>
+  <text x="788" y="632" class="note">(§2.3.H — not counted</text>
+  <text x="788" y="648" class="note">toward 0.125").</text>
+</svg>

@@ -49,6 +49,10 @@ history of the engineering decisions.
    is a **1238E-7621** (650 A native) → must software-limit drive current to land ~550 A
    at the pack (cell 10C ceiling = 600 A). See
    [`docs/engineering/pack-controller-current-setup.md`](docs/engineering/pack-controller-current-setup.md).
+5. **2026-06-28 — Battery box build spec.** Verified enclosure requirements against the
+   actual Appendix K text (§2.3–2.8, §3). Build spec for the 10-ga steel, 4-on-4 stacked
+   box (Arinta Engineering build) with cut list, K-compliance mapping, and a dimensioned
+   sketch. See [`docs/engineering/battery-box-build-spec.md`](docs/engineering/battery-box-build-spec.md).
 
 > The `chats/` files are detailed summaries of those conversations, not verbatim
 > transcripts. Each links back to the original.
@@ -60,8 +64,10 @@ history of the engineering decisions.
 - Program the 1238E-7621 per [`docs/engineering/1238E-7621-recommended-settings.md`](docs/engineering/1238E-7621-recommended-settings.md) (drive current ~80%, trim to ~550 A measured at pack)
 - Add a GBS cell datasheet to `docs/datasheets/` (verify 10C pulse duration + max charge rate)
 - Configure Orion BMS discharge/charge current limits over CAN as the hard backstop
-- Design the two-contactor / pre-charge / kill-switch safety loop
-- Build Appendix K-compliant enclosure
+- **Caliper-verify module + terminal dimensions** before cutting steel (gates box internal height)
+- Decide pressure-relief approach (relief membrane vs. fully sealed)
+- Build the 10-ga steel 4-on-4 enclosure per [`docs/engineering/battery-box-build-spec.md`](docs/engineering/battery-box-build-spec.md) (Arinta Engineering)
+- Design the two-contactor / pre-charge / IMD / TSMP / kill-switch safety loop (Appendix K §2.5, §2.8, §3.1)
 
 ## Notes on the files
 
