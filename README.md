@@ -57,7 +57,7 @@ history of the engineering decisions.
 
 - Confirm exact cell count on hand
 - Confirm rolling weight with driver (900 lb minimum applies)
-- Program the 1238E-7621 drive current limit (~80%, trim to ~550 A measured at pack)
+- Program the 1238E-7621 per [`docs/engineering/1238E-7621-recommended-settings.md`](docs/engineering/1238E-7621-recommended-settings.md) (drive current ~80%, trim to ~550 A measured at pack)
 - Add a GBS cell datasheet to `docs/datasheets/` (verify 10C pulse duration + max charge rate)
 - Configure Orion BMS discharge/charge current limits over CAN as the hard backstop
 - Design the two-contactor / pre-charge / kill-switch safety loop
