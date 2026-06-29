@@ -53,6 +53,10 @@ history of the engineering decisions.
    actual Appendix K text (§2.3–2.8, §3). Build spec for the 10-ga steel, 4-on-4 stacked
    box (Arinta Engineering build) with cut list, K-compliance mapping, and a dimensioned
    sketch. See [`docs/engineering/battery-box-build-spec.md`](docs/engineering/battery-box-build-spec.md).
+6. **2026-06-28 — System wiring schematic.** Full battery → fuse → contactors → controller
+   → motor path plus the Appendix K safety loop (kill switches, HVIL, IMD, BMS), with the
+   1238 pinout and power-up/shutdown sequence. See
+   [`docs/engineering/wiring-schematic.md`](docs/engineering/wiring-schematic.md).
 
 > The `chats/` files are detailed summaries of those conversations, not verbatim
 > transcripts. Each links back to the original.
@@ -67,7 +71,7 @@ history of the engineering decisions.
 - **Caliper-verify module + terminal dimensions** before cutting steel (gates box internal height)
 - Decide pressure-relief approach (relief membrane vs. fully sealed)
 - Build the 10-ga steel 4-on-4 enclosure per [`docs/engineering/battery-box-build-spec.md`](docs/engineering/battery-box-build-spec.md) (Arinta Engineering)
-- Design the two-contactor / pre-charge / IMD / TSMP / kill-switch safety loop (Appendix K §2.5, §2.8, §3.1)
+- Safety loop designed (see wiring schematic) — now **select parts**: contactors, IMD, DC-DC converter, primary fuse, pre-charge resistor
 
 ## Notes on the files
 

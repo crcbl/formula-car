@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .box   { fill:#f4f6f8; stroke:#333; stroke-width:2; }
+    .pack  { fill:#cfe3f7; stroke:#2f6fb0; stroke-width:2; }
+    .ctrl  { fill:#e9e2f3; stroke:#5b4a8a; stroke-width:2.5; }
+    .motor { fill:#d8f0df; stroke:#2e8b57; stroke-width:2.5; }
+    .glv   { fill:#fff3d6; stroke:#c8893a; stroke-width:2; }
+    .sw    { fill:#ffe0e0; stroke:#b00; stroke-width:2; }
+    .ress  { fill:none; stroke:#444; stroke-width:2; stroke-dasharray:8 5; }
+    .hv    { stroke:#e8780c; stroke-width:4; fill:none; }
+    .hvn   { stroke:#444; stroke-width:4; fill:none; }
+    .sense { stroke:#c00; stroke-width:1.6; fill:none; stroke-dasharray:5 3; }
+    .loop  { stroke:#b00; stroke-width:2.4; fill:none; }
+    .sig   { stroke:#2e8b57; stroke-width:1.8; fill:none; }
+    .gnd   { stroke:#000; stroke-width:1.5; fill:none; stroke-dasharray:3 3; }
+    .t     { fill:#111; font-size:13px; }
+    .tb    { fill:#111; font-size:14px; font-weight:bold; }
+    .ts    { fill:#444; font-size:11px; }
+    .ttl   { fill:#000; font-size:18px; font-weight:bold; }
+    .rl    { fill:#b00; font-size:11px; }
+  </style>
+
+  <text x="20" y="28" class="ttl">EV Formula — System Wiring: Battery → Controller → Motor → Accessories</text>
+  <text x="20" y="46" class="ts">Topology per SCCA Appendix K (§2.2–2.8, §3). Block-level — verify against EV West / HPEVS 1238+AC-20 reference before harnessing.</text>
+
+  <!-- LEGEND -->
+  <g transform="translate(20,58)">
+    <line x1="0" y1="6" x2="28" y2="6" class="hv"/><text x="34" y="10" class="ts">HV+ (tractive, orange shielded)</text>
+    <line x1="250" y1="6" x2="278" y2="6" class="hvn"/><text x="284" y="10" class="ts">HV−</text>
+    <line x1="340" y1="6" x2="368" y2="6" class="loop"/><text x="374" y="10" class="ts">Safety loop (GLV)</text>
+    <line x1="520" y1="6" x2="548" y2="6" class="sense"/><text x="554" y="10" class="ts">HV sense / TSMP</text>
+    <line x1="700" y1="6" x2="728" y2="6" class="sig"/><text x="734" y="10" class="ts">Signals (CAN, encoder)</text>
+    <line x1="900" y1="6" x2="928" y2="6" class="gnd"/><text x="934" y="10" class="ts">Chassis gnd</text>
+  </g>
+
+  <!-- ================= RESS ENCLOSURE ================= -->
+  <rect x="30" y="95" width="470" height="330" class="ress"/>
+  <text x="40" y="114" class="tb">RESS ENCLOSURE — sealed steel box (§2.3)</text>
+
+  <!-- pack -->
+  <rect x="50" y="130" width="170" height="80" class="pack"/>
+  <text x="60" y="160" class="tb">32S1P GBS PACK</text>
+  <text x="60" y="180" class="t">102.4 V nom</text>
+  <text x="60" y="197" class="t">~117 V full</text>
+  <text x="224" y="150" class="rl">+</text>
+  <text x="224" y="205" class="rl">−</text>
+
+  <!-- primary fuse -->
+  <rect x="255" y="135" width="80" height="36" class="box"/>
+  <text x="295" y="151" class="t" text-anchor="middle">PRIMARY</text>
+  <text x="295" y="165" class="t" text-anchor="middle">FUSE §2.4</text>
+
+  <!-- + AIR -->
+  <rect x="360" y="135" width="110" height="36" class="sw"/>
+  <text x="415" y="151" class="t" text-anchor="middle">+ AIR (NO)</text>
+  <text x="415" y="165" class="rl" text-anchor="middle">§2.5</text>
+
+  <!-- pre-charge -->
+  <rect x="360" y="180" width="110" height="30" class="box"/>
+  <text x="415" y="199" class="ts" text-anchor="middle">PRE-CHARGE R + relay</text>
+
+  <!-- - AIR -->
+  <rect x="360" y="220" width="110" height="36" class="sw"/>
+  <text x="415" y="236" class="t" text-anchor="middle">− AIR (NO)</text>
+  <text x="415" y="250" class="rl" text-anchor="middle">§2.5</text>
+
+  <!-- BMS -->
+  <rect x="50" y="330" width="170" height="70" class="box"/>
+  <text x="60" y="352" class="tb">Orion BMS</text>
+  <text x="60" y="370" class="ts">cell V · temp · balance</text>
+  <text x="60" y="386" class="ts">CAN + fault relay → loop</text>
+
+  <!-- HV wiring inside enclosure -->
+  <!-- pack + -> fuse -->
+  <path d="M220 145 H255" class="hv"/>
+  <!-- fuse -> + AIR -->
+  <path d="M335 153 H360" class="hv"/>
+  <!-- + AIR out -> wall -->
+  <path d="M470 153 H540" class="hv"/>
+  <!-- pack - -> - AIR -->
+  <path d="M220 200 H300 V238 H360" class="hvn"/>
+  <!-- - AIR out -> wall -->
+  <path d="M470 238 H520 V250 H540" class="hvn"/>
+  <!-- BMS sense to pack (signal) -->
+  <path d="M135 330 V250 H150" class="sig"/>
+  <text x="150" y="318" class="ts">sense</text>
+
+  <!-- HVIL note at bulkhead -->
+  <text x="505" y="135" class="rl" transform="rotate(90 505 135)">bulkhead + HVIL §2.2.D</text>
+
+  <!-- ================= CONTROLLER ================= -->
+  <rect x="600" y="120" width="200" height="240" class="ctrl"/>
+  <text x="700" y="142" class="tb" text-anchor="middle">CURTIS 1238E-7621</text>
+
+  <text x="606" y="162" class="t">B+ (pin)</text>
+  <text x="606" y="183" class="t">KSI (1)</text>
+  <text x="606" y="204" class="t">Main Ctr (6)</text>
+  <text x="606" y="225" class="t">Coil Ret (13)</text>
+  <text x="606" y="252" class="t">B−</text>
+  <text x="606" y="300" class="t">Throttle 15/16/18</text>
+  <text x="606" y="320" class="t">CAN 23/35</text>
+  <text x="606" y="340" class="t">Brake Lt (3)</text>
+
+  <text x="794" y="162" class="t" text-anchor="end">U</text>
+  <text x="794" y="183" class="t" text-anchor="end">V</text>
+  <text x="794" y="204" class="t" text-anchor="end">W</text>
+  <text x="794" y="240" class="t" text-anchor="end">Enc 31/32</text>
+  <text x="794" y="262" class="t" text-anchor="end">M-Temp (8)</text>
+
+  <!-- HV from enclosure to controller -->
+  <path d="M540 153 H600" class="hv"/>
+  <text x="548" y="148" class="ts">2/0 orange</text>
+  <path d="M540 250 H560 V252 H600" class="hvn"/>
+
+  <!-- ================= MOTOR ================= -->
+  <rect x="880" y="130" width="180" height="130" class="motor"/>
+  <text x="970" y="156" class="tb" text-anchor="middle">HPEVS AC-20</text>
+  <text x="970" y="178" class="t" text-anchor="middle">3-phase induction</text>
+  <text x="970" y="210" class="ts" text-anchor="middle">encoder + thermistor</text>
+
+  <!-- 3 phase U V W -->
+  <path d="M800 160 H880" class="hv"/>
+  <path d="M800 181 H860 V172 H880" class="hv"/>
+  <path d="M800 202 H850 V190 H880" class="hv"/>
+  <text x="812" y="155" class="ts">U / V / W</text>
+  <!-- encoder + temp back -->
+  <path d="M880 235 H840 V240 H800" class="sig"/>
+  <path d="M880 248 H835 V262 H800" class="sig"/>
+
+  <!-- ================= TSMP / IMD ================= -->
+  <rect x="600" y="385" width="200" height="55" class="box"/>
+  <text x="700" y="406" class="tb" text-anchor="middle">TSMP HV+/HV− · GND · IMD</text>
+  <text x="700" y="424" class="ts" text-anchor="middle">10 kΩ series · banana jacks · §2.8</text>
+  <!-- sense taps from bus -->
+  <path d="M620 162 V385" class="sense"/>
+  <path d="M580 252 H585 V385" class="sense"/>
+  <text x="624" y="378" class="rl">HV+ tap</text>
+
+  <!-- IMD monitors HV<->chassis -->
+  <path d="M700 440 V470" class="gnd"/>
+  <text x="706" y="462" class="ts">insulation monitor → chassis</text>
+
+  <!-- ================= GLV / SAFETY LOOP ================= -->
+  <text x="20" y="520" class="ttl" font-size="16">Grounded Low-Voltage (GLV) system + Safety Loop</text>
+
+  <!-- aux battery -->
+  <rect x="30" y="540" width="120" height="56" class="glv"/>
+  <text x="90" y="563" class="tb" text-anchor="middle">AUX 12 V</text>
+  <text x="90" y="580" class="ts" text-anchor="middle">battery</text>
+
+  <!-- DC-DC -->
+  <rect x="180" y="540" width="130" height="56" class="glv"/>
+  <text x="245" y="563" class="tb" text-anchor="middle">DC-DC CONV</text>
+  <text x="245" y="580" class="ts" text-anchor="middle">HV in → 12 V out (iso)</text>
+  <!-- HV feed to DC-DC (dashed orange) -->
+  <path d="M560 153 H575 V500 H245 V540" stroke="#e8780c" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+  <text x="360" y="496" class="ts">tractive feed to DC-DC input</text>
+  <!-- DC-DC charges aux -->
+  <path d="M180 568 H150" class="loop" stroke="#c8893a"/>
+
+  <!-- GLV master -->
+  <rect x="30" y="630" width="120" height="44" class="glv"/>
+  <text x="90" y="657" class="tb" text-anchor="middle">GLV MASTER</text>
+
+  <!-- SAFETY LOOP series chain -->
+  <text x="180" y="648" class="rl">SAFETY LOOP (series) — opens ⇒ both AIRs open (§2.5.B, §3.1)</text>
+  <rect x="180" y="660" width="110" height="44" class="sw"/>
+  <text x="235" y="680" class="t" text-anchor="middle">KILL SW</text>
+  <text x="235" y="695" class="ts" text-anchor="middle">driver §3.1</text>
+
+  <rect x="305" y="660" width="110" height="44" class="sw"/>
+  <text x="360" y="680" class="t" text-anchor="middle">KILL SW</text>
+  <text x="360" y="695" class="ts" text-anchor="middle">external</text>
+
+  <rect x="430" y="660" width="90" height="44" class="sw"/>
+  <text x="475" y="685" class="t" text-anchor="middle">HVIL</text>
+
+  <rect x="535" y="660" width="100" height="44" class="sw"/>
+  <text x="585" y="680" class="t" text-anchor="middle">IMD-OK</text>
+  <text x="585" y="695" class="ts" text-anchor="middle">NC, fault=open</text>
+
+  <rect x="650" y="660" width="100" height="44" class="sw"/>
+  <text x="700" y="680" class="t" text-anchor="middle">BMS-OK</text>
+  <text x="700" y="695" class="ts" text-anchor="middle">NC, fault=open</text>
+
+  <!-- loop wiring -->
+  <path d="M90 596 V630" class="loop" stroke="#c8893a"/>
+  <path d="M90 674 V682 H180" class="loop"/>
+  <path d="M290 682 H305" class="loop"/>
+  <path d="M415 682 H430" class="loop"/>
+  <path d="M520 682 H535" class="loop"/>
+  <path d="M635 682 H650" class="loop"/>
+  <!-- loop out to coil rail -->
+  <path d="M750 682 H800 V560 H700" class="loop"/>
+  <text x="760" y="556" class="rl">coil supply rail</text>
+
+  <!-- coil rail up to KSI + AIR coils -->
+  <rect x="600" y="540" width="120" height="40" class="box"/>
+  <text x="660" y="558" class="t" text-anchor="middle">COIL RAIL →</text>
+  <text x="660" y="573" class="ts" text-anchor="middle">KSI(1), + AIR, − AIR, pre-chg</text>
+  <!-- rail to controller KSI (pin1) -->
+  <path d="M660 540 V183 H600" class="loop"/>
+  <text x="666" y="360" class="rl">→ KSI / coil-driver power</text>
+  <!-- controller pin6 -> + AIR coil (dashed) -->
+  <path d="M600 204 H520 V210 H470" stroke="#5b4a8a" stroke-width="1.6" fill="none" stroke-dasharray="5 3"/>
+  <text x="476" y="200" class="ts">pin6 → + AIR coil</text>
+
+  <!-- CAN BMS<->controller -->
+  <path d="M600 320 H520 V360 H150 V400 H220" class="sig"/>
+  <text x="300" y="356" class="ts">CAN (BMS ↔ controller)</text>
+
+  <!-- chassis ground bus -->
+  <path d="M30 760 H1060" class="gnd"/>
+  <text x="40" y="778" class="ts">CHASSIS GROUND — every conductive part within 4" of HV bonded &lt; 300 mΩ (§2.6): enclosure, motor case, shields, connector shells</text>
+  <path d="M90 596 V540" class="gnd"/>
+</svg>
