@@ -74,6 +74,10 @@ both contactors drop and the tractive system is isolated. The loop **must** open
                                                        [+ AIR coil]  [− AIR coil]  [pre-charge relay]
 ```
 
+- **BMS-OK element:** the EMUS G1's `PF12 Battery (P) Contactor Output` drives an
+  **interposing relay** whose contacts sit in this loop (the G1 GPO only sinks 0.5 A, too
+  little for a contactor coil). Wire it **de-energize-to-trip**. Full detail:
+  [`emus-g1-bms-integration.md`](emus-g1-bms-integration.md).
 - **Kill switches must be direct-acting** — they interrupt coil control current physically,
   **not** through logic or a relay (§3.1.B). Routing the **KSI / coil-driver supply**
   (Curtis pin 1) through the series loop achieves this: open a kill switch → coil power gone
@@ -99,7 +103,7 @@ both contactors drop and the tractive system is isolated. The loop **must** open
 | **22 / 33** | Forward / Reverse Switch | Direction selector |
 | **8** | Motor Temp (Analog 2) | AC-20 thermistor |
 | **31 / 32** | Encoder A / B | AC-20 speed encoder |
-| **23 / 35** | CAN H / CAN L | Orion BMS (CAN) |
+| **23 / 35** | CAN H / CAN L | BMS CAN (EMUS G1 — may need a CAN isolator) |
 | **25 / 26** | +12 V / +5 V out | Pot supply / accessories |
 
 ## 5. Monitoring / measurement (§2.8) — required
@@ -135,6 +139,7 @@ to chassis: steel RESS enclosure, motor housing, HV connector shells, conduit, c
 - **Contactors:** GIGAVAC **GV200QA-1** ×2 (no PWM/coil suppression) per HPEVS. Select
   **IMD** (e.g. Bender), **DC-DC converter**, **CAN isolator** (if needed), and the
   **500 A** DC primary fuse (≥117 V rated).
-- Confirm **Orion BMS** fault-relay wiring into the safety loop + CAN current limits
-  (ties to `1238E-7621-recommended-settings.md`).
+- Confirm **BMS** wiring into the safety loop + CAN — see
+  [`emus-g1-bms-integration.md`](emus-g1-bms-integration.md). Final BMS choice (EMUS G1 vs
+  Orion) still open; if EMUS, update `1238E-7621-recommended-settings.md` (names Orion).
 - Decide **pre-charge resistor** value/power from the 1238 input capacitance.

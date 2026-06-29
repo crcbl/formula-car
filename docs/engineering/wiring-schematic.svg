@@ -66,9 +66,9 @@
 
   <!-- BMS -->
   <rect x="50" y="330" width="170" height="70" class="box"/>
-  <text x="60" y="352" class="tb">Orion BMS</text>
-  <text x="60" y="370" class="ts">cell V · temp · balance</text>
-  <text x="60" y="386" class="ts">CAN + fault relay → loop</text>
+  <text x="60" y="352" class="tb">EMUS G1 BMS</text>
+  <text x="60" y="370" class="ts">CU021F + CM031 modules</text>
+  <text x="60" y="386" class="ts">PF12 out + CAN → loop</text>
 
   <!-- HV wiring inside enclosure -->
   <!-- pack + -> fuse -->
@@ -180,8 +180,9 @@
   <text x="585" y="695" class="ts" text-anchor="middle">NC, fault=open</text>
 
   <rect x="650" y="660" width="100" height="44" class="sw"/>
-  <text x="700" y="680" class="t" text-anchor="middle">BMS-OK</text>
-  <text x="700" y="695" class="ts" text-anchor="middle">NC, fault=open</text>
+  <text x="700" y="678" class="t" text-anchor="middle">BMS-OK</text>
+  <text x="700" y="691" class="ts" text-anchor="middle">EMUS PF12 →</text>
+  <text x="700" y="702" class="ts" text-anchor="middle">interposing relay</text>
 
   <!-- loop wiring -->
   <path d="M90 596 V630" class="loop" stroke="#c8893a"/>

@@ -30,7 +30,7 @@ history of the engineering decisions.
 ├── chats/              Summaries of engineering discussions (dated, with links)
 ├── data/               Tire list and recommended parts spreadsheets
 └── docs/
-    ├── datasheets/     Curtis 1238 + HPEVS AC-20 datasheets/manuals
+    ├── datasheets/     Curtis 1238 + HPEVS AC-20 + EMUS G1 BMS datasheets/manuals
     ├── reference/      External links
     └── rules/          SCCA 2026 Solo rulebook + Formula Student rules
 ```
@@ -57,6 +57,10 @@ history of the engineering decisions.
    → motor path plus the Appendix K safety loop (kill switches, HVIL, IMD, BMS), with the
    1238 pinout and power-up/shutdown sequence. See
    [`docs/engineering/wiring-schematic.md`](docs/engineering/wiring-schematic.md).
+7. **2026-06-29 — EMUS G1 BMS integration.** Evaluated the EMUS G1 as pack BMS. Its
+   `PF12 Battery (P) Contactor Output` is the Appendix K "BMS-OK" failsafe — a 0.5 A
+   open-drain switch (needs an interposing relay), wired de-energize-to-trip. See
+   [`docs/engineering/emus-g1-bms-integration.md`](docs/engineering/emus-g1-bms-integration.md).
 
 > The `chats/` files are detailed summaries of those conversations, not verbatim
 > transcripts. Each links back to the original.
