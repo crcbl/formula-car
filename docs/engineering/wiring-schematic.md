@@ -7,6 +7,10 @@
   `docs/rules/2026_Solo_Rulebook_Feb.pdf` §2.2–2.8, §3). Bespoke drivetrain → §3 applies.
 - **Diagram:** [`wiring-schematic.svg`](wiring-schematic.svg)
 - **Curtis pinout source:** `docs/datasheets/Curtis_1232-1238_manual_530up_revD.pdf` p.10.
+- **⭐ Official manufacturer wiring schematic:** see
+  [`../reference/curtis-schematics/`](../reference/curtis-schematics/) — the HPEVS
+  single-motor full electrical schematic (manual p.9) is the authoritative baseline;
+  this doc overlays the Appendix K safety requirements on top of it.
 
 > ⚠️ System-level **topology** diagram, not a pin-for-pin harness drawing. Always
 > cross-check against the EV West / HPEVS Curtis 1238 + AC-20 reference schematic
@@ -34,10 +38,16 @@ converter's HV **input** is tractive; its isolated 12 V **output** is GLV.
 ```
 
 - **Primary fuse** (§2.4): inside the enclosure, on the **energy-storage side** of the
-  isolation relays, DC-rated for ≥117 V, time-current sized to protect the 2/0 cable and
-  the controller. All pack current passes through it.
+  isolation relays, DC-rated for ≥117 V. **HPEVS specifies a 500 A pack fuse for
+  single-controller applications** (manual p.9, note *8). All pack current passes through it.
 - **Two isolation relays / AIRs** (§2.5): one in the **+** line, one in the **−** line,
-  both **normally open**. Each rated for current **greater than the primary fuse** (§2.5.C).
+  both **normally open**, each rated for current **greater than the primary fuse** (§2.5.C).
+  **HPEVS mandates the GIGAVAC GV200QA-1** (or equivalent) **without PWM or coil
+  suppression** — anything else can destroy the controller and voids warranty (p.9, note *1).
+  The HPEVS baseline shows only the **+** contactor; Appendix K requires adding the **−**
+  one too — use the same GV200QA-1 type for both.
+- **CAN isolation** (p.9, note *2): the controller's CAN may need a CAN isolator to keep it
+  separate from the BMS/other CAN devices.
 - **Pre-charge** (§2.5.C): resistor + relay across the **+** AIR charges the controller's
   input capacitors before the main contactor closes (prevents weld-on inrush).
 - **HVIL** (§2.2.D.2.b): interlock loop through the output connector — pulling the plug
@@ -122,8 +132,9 @@ to chassis: steel RESS enclosure, motor housing, HV connector shells, conduit, c
 
 ## 8. Open items
 
-- Select specific **contactors** (e.g. EV200-class, rated > primary fuse), **IMD**
-  (e.g. Bender), **DC-DC converter**, and **primary fuse** (DC ≥117 V).
+- **Contactors:** GIGAVAC **GV200QA-1** ×2 (no PWM/coil suppression) per HPEVS. Select
+  **IMD** (e.g. Bender), **DC-DC converter**, **CAN isolator** (if needed), and the
+  **500 A** DC primary fuse (≥117 V rated).
 - Confirm **Orion BMS** fault-relay wiring into the safety loop + CAN current limits
   (ties to `1238E-7621-recommended-settings.md`).
 - Decide **pre-charge resistor** value/power from the 1238 input capacitance.
