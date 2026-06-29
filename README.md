@@ -44,6 +44,11 @@ history of the engineering decisions.
    pack overdraws the cells (10.8C @ 650A); 30S2P is the proper fix.
 3. **2026-06-27 — Wiring the 96V pack.** 32S1P series wiring, fusing, BMS, and cable
    sizing. "96V" is a class designation, not the literal pack voltage.
+4. **2026-06-28 — Pack/controller current matching.** Resolved the "500 A continuous"
+   scare: the AC-20 draws only ~100 A DC continuous; 550–650 A is brief peak. Controller
+   is a **1238E-7621** (650 A native) → must software-limit drive current to land ~550 A
+   at the pack (cell 10C ceiling = 600 A). See
+   [`docs/engineering/pack-controller-current-setup.md`](docs/engineering/pack-controller-current-setup.md).
 
 > The `chats/` files are detailed summaries of those conversations, not verbatim
 > transcripts. Each links back to the original.
@@ -52,9 +57,11 @@ history of the engineering decisions.
 
 - Confirm exact cell count on hand
 - Confirm rolling weight with driver (900 lb minimum applies)
-- Finalize 1P vs 2P pack configuration
+- Program the 1238E-7621 drive current limit (~80%, trim to ~550 A measured at pack)
+- Add a GBS cell datasheet to `docs/datasheets/` (verify 10C pulse duration + max charge rate)
+- Configure Orion BMS discharge/charge current limits over CAN as the hard backstop
 - Design the two-contactor / pre-charge / kill-switch safety loop
-- Build Appendix K-compliant aluminum enclosure
+- Build Appendix K-compliant enclosure
 
 ## Notes on the files
 
